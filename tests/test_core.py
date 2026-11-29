@@ -163,3 +163,20 @@ def test_rightsizing_recommendations_scale_with_current_size():
     up = suggestions[0]
     assert types.index(up["recommended_spec"]) > types.index(up["current_spec"])
     assert up["estimated_savings_monthly"] == 0.0
+
+
+def test_tenant_connections_method():
+    """Test get_tenant_connections returns connections with expected structure."""
+    connections = provider_registry.get_tenant_connections("tenant-default")
+    assert connections is not None
+    assert len(connections) == 3
+    # Verify all three providers are present
+    providers = [c["provider"] for c in connections]
+    assert "aws" in providers
+    assert "gcp" in providers
+    assert "azure" in providers
+    # Verify each connection has required ProviderConnection fields
+    for c in connections:
+        assert set(c.keys()) == {"provider", "status", "account", "last_sync"}
+        assert c["status"] in ("connected", "pending")
+        assert c["account"].endswith("-tenant-default")
