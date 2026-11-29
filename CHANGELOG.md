@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -33,6 +37,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 ### Tests
 - Added test_tenant_connections test verifying default tenant returns connections for all three providers
+- Added test_tenant_connections_method test verifying get_tenant_connections returns connections with expected ProviderConnection schema structure
 
 ## 1.3.0 — work-in-progress checkpoint
 
