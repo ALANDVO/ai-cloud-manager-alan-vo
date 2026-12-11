@@ -153,10 +153,14 @@ async def update_tenant(tenant_id: str, update: TenantUpdate, user: User = Depen
 
 
 @router.get("/tenants/{tenant_id}/connections", response_model=List[ProviderConnection])
-async def get_tenant_connections(tenant_id: str, user: User = Depends(get_current_user)):
+async def get_tenant_connections(
+    tenant_id: str,
+    provider: Optional[str] = Query(None, description="Filter connections by provider name"),
+    user: User = Depends(get_current_user),
+):
     tenant = provider_registry.get_tenant(tenant_id)
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant not found")
     
-    connections = provider_registry.get_tenant_connections(tenant_id)
+    connections = provider_registry.get_tenant_connections(tenant_id, provider=provider)
     return connections

@@ -143,12 +143,17 @@ class ProviderRegistry:
         }
     ]
 
-    def get_tenant_connections(self, tenant_id: str) -> List[Dict[str, Any]]:
+    def get_tenant_connections(
+        self, tenant_id: str, provider: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
         tenant = self.get_tenant(tenant_id)
         if not tenant:
             return []
         connections = []
         for provider_name in tenant.get("providers", []):
+            # Filter by specific provider if requested
+            if provider is not None and provider_name != provider:
+                continue
             provider_obj = self.get_provider(provider_name)
             configured = provider_obj.is_configured() if provider_obj else False
             connections.append({
