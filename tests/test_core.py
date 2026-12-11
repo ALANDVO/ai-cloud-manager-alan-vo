@@ -180,3 +180,33 @@ def test_tenant_connections_method():
         assert set(c.keys()) == {"provider", "status", "account", "last_sync"}
         assert c["status"] in ("connected", "pending")
         assert c["account"].endswith("-tenant-default")
+
+
+def test_tenant_connections_provider_filter():
+    """Test get_tenant_connections can filter by specific provider."""
+    # Test filtering by aws
+    aws_connections = provider_registry.get_tenant_connections("tenant-default", provider="aws")
+    assert len(aws_connections) == 1
+    assert aws_connections[0]["provider"] == "aws"
+    
+    # Test filtering by gcp
+    gcp_connections = provider_registry.get_tenant_connections("tenant-default", provider="gcp")
+    assert len(gcp_connections) == 1
+    assert gcp_connections[0]["provider"] == "gcp"
+    
+    # Test filtering by azure
+    azure_connections = provider_registry.get_tenant_connections("tenant-default", provider="azure")
+    assert len(azure_connections) == 1
+    assert azure_connections[0]["provider"] == "azure"
+    
+    # Test filtering by non-existent provider returns empty list
+    none_connections = provider_registry.get_tenant_connections("tenant-default", provider="nonexistent")
+    assert len(none_connections) == 0
+    
+    # Test that default (no filter) still returns all connections
+    all_connections = provider_registry.get_tenant_connections("tenant-default")
+    assert len(all_connections) == 3
+    providers = [c["provider"] for c in all_connections]
+    assert "aws" in providers
+    assert "gcp" in providers
+    assert "azure" in providers
