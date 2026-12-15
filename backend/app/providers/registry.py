@@ -146,6 +146,9 @@ class ProviderRegistry:
     def get_tenant_connections(
         self, tenant_id: str, provider: Optional[str] = None
     ) -> List[Dict[str, Any]]:
+        # Get tenant cloud provider connections
+        # tenant_id: The tenant identifier
+        # provider: Optional filter to get connections for a specific provider
         tenant = self.get_tenant(tenant_id)
         if not tenant:
             return []
