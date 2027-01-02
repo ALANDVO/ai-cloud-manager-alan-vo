@@ -243,3 +243,14 @@ def test_tenant_connections_unconfigured_status():
     # In this environment, providers are not configured, so status should be "pending"
     # (This test documents the expected behavior; in production with real creds,
     # some may be "connected")
+
+def test_tenant_connections_sorted():
+    """Test get_tenant_connections returns connections sorted by provider name.
+    
+    Verifies that the connections list is sorted alphabetically by provider name
+    for consistent ordering across different tenant configurations.
+    """
+    connections = provider_registry.get_tenant_connections("tenant-default")
+    providers = [c["provider"] for c in connections]
+    assert providers == sorted(providers), f"Connections not sorted: {providers}"
+
