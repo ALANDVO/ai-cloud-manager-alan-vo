@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -21,6 +25,15 @@ Partial code published for continued development. Known issues: STATUS.md.
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## Unreleased
+
+### Added
+- Tenant connections endpoint now returns connections sorted alphabetically by provider name for consistent ordering
+
+### Changed
+- get_tenant_connections in backend/app/providers/registry.py now sorts connections by provider name
+
+### Tests
+- Added test_tenant_connections_sorted test verifying sorted output
 
 ### Fixed
 - Right-sizing recommendations now step one instance size relative to the resource's current

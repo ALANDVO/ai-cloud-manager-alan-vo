@@ -168,5 +168,7 @@ class ProviderRegistry:
                 "account": f"{provider_name}-{tenant_id}",
                 "last_sync": datetime.now(timezone.utc).isoformat()
             })
+        # Sort connections by provider name for consistent ordering
+        connections.sort(key=lambda c: c["provider"])
         return connections
 provider_registry = ProviderRegistry()
